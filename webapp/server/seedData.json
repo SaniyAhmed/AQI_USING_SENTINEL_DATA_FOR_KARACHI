@@ -1,23 +1,23 @@
 {
- "issue_date": "2026-12-07",
+ "issue_date": "2026-12-08",
  "districts": {
   "Karachi Central": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-07",
-    "pm25": 65.3,
-    "aqi": 158,
+    "date": "2026-12-08",
+    "pm25": 60.7,
+    "aqi": 155,
     "category": "Unhealthy",
     "model": "LightGBM"
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-08",
-    "pm25": 55.1,
-    "aqi": 149,
-    "category": "Unhealthy for Sensitive Groups",
+    "date": "2026-12-09",
+    "pm25": 74.2,
+    "aqi": 164,
+    "category": "Unhealthy",
     "model": "LightGBM"
    }
   ],
@@ -25,7 +25,27 @@
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-07",
+    "date": "2026-12-08",
+    "pm25": 60.5,
+    "aqi": 155,
+    "category": "Unhealthy",
+    "model": "LightGBM"
+   },
+   {
+    "horizon": 1,
+    "label": "Tomorrow",
+    "date": "2026-12-09",
+    "pm25": 70.0,
+    "aqi": 161,
+    "category": "Unhealthy",
+    "model": "LightGBM"
+   }
+  ],
+  "Karachi South": [
+   {
+    "horizon": 0,
+    "label": "Today",
+    "date": "2026-12-08",
     "pm25": 62.1,
     "aqi": 156,
     "category": "Unhealthy",
@@ -34,30 +54,10 @@
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-08",
-    "pm25": 52.8,
-    "aqi": 143,
-    "category": "Unhealthy for Sensitive Groups",
-    "model": "LightGBM"
-   }
-  ],
-  "Karachi South": [
-   {
-    "horizon": 0,
-    "label": "Today",
-    "date": "2026-12-07",
-    "pm25": 57.6,
-    "aqi": 152,
+    "date": "2026-12-09",
+    "pm25": 76.1,
+    "aqi": 165,
     "category": "Unhealthy",
-    "model": "LightGBM"
-   },
-   {
-    "horizon": 1,
-    "label": "Tomorrow",
-    "date": "2026-12-08",
-    "pm25": 52.7,
-    "aqi": 143,
-    "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM"
    }
   ],
@@ -65,18 +65,18 @@
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-07",
-    "pm25": 77.4,
-    "aqi": 166,
+    "date": "2026-12-08",
+    "pm25": 70.0,
+    "aqi": 161,
     "category": "Unhealthy",
     "model": "LightGBM"
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-08",
-    "pm25": 62.2,
-    "aqi": 156,
+    "date": "2026-12-09",
+    "pm25": 80.1,
+    "aqi": 168,
     "category": "Unhealthy",
     "model": "LightGBM"
    }
@@ -85,19 +85,19 @@
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-07",
-    "pm25": 52.4,
-    "aqi": 142,
+    "date": "2026-12-08",
+    "pm25": 55.4,
+    "aqi": 150,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM"
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-08",
-    "pm25": 46.9,
-    "aqi": 129,
-    "category": "Unhealthy for Sensitive Groups",
+    "date": "2026-12-09",
+    "pm25": 67.9,
+    "aqi": 160,
+    "category": "Unhealthy",
     "model": "LightGBM"
    }
   ],
@@ -105,18 +105,18 @@
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-07",
-    "pm25": 75.3,
-    "aqi": 165,
+    "date": "2026-12-08",
+    "pm25": 66.0,
+    "aqi": 158,
     "category": "Unhealthy",
     "model": "LightGBM"
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-08",
-    "pm25": 58.4,
-    "aqi": 153,
+    "date": "2026-12-09",
+    "pm25": 75.7,
+    "aqi": 165,
     "category": "Unhealthy",
     "model": "LightGBM"
    }
