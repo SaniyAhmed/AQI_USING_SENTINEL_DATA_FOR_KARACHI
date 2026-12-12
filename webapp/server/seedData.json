@@ -7,21 +7,21 @@
     "horizon": 0,
     "label": "Today",
     "date": "2026-12-12",
-    "pm25": 55.7,
-    "aqi": 151,
+    "pm25": 69.7,
+    "aqi": 161,
     "category": "Unhealthy",
     "model": "XGBoost",
-    "pm25_raw_24h": 101.7
+    "pm25_raw_24h": 94.5
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
     "date": "2026-12-13",
-    "pm25": 52.6,
-    "aqi": 143,
-    "category": "Unhealthy for Sensitive Groups",
-    "model": "XGBoost",
-    "pm25_raw_24h": 93.2
+    "pm25": 66.0,
+    "aqi": 158,
+    "category": "Unhealthy",
+    "model": "LightGBM",
+    "pm25_raw_24h": 88.4
    }
   ],
   "Karachi East": [
@@ -29,21 +29,21 @@
     "horizon": 0,
     "label": "Today",
     "date": "2026-12-12",
-    "pm25": 53.1,
-    "aqi": 144,
-    "category": "Unhealthy for Sensitive Groups",
+    "pm25": 58.1,
+    "aqi": 153,
+    "category": "Unhealthy",
     "model": "XGBoost",
-    "pm25_raw_24h": 94.4
+    "pm25_raw_24h": 97.8
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
     "date": "2026-12-13",
-    "pm25": 52.9,
-    "aqi": 144,
+    "pm25": 55.5,
+    "aqi": 150,
     "category": "Unhealthy for Sensitive Groups",
-    "model": "XGBoost",
-    "pm25_raw_24h": 93.3
+    "model": "LightGBM",
+    "pm25_raw_24h": 84.4
    }
   ],
   "Karachi South": [
@@ -51,21 +51,21 @@
     "horizon": 0,
     "label": "Today",
     "date": "2026-12-12",
-    "pm25": 62.2,
-    "aqi": 156,
+    "pm25": 56.1,
+    "aqi": 151,
     "category": "Unhealthy",
     "model": "XGBoost",
-    "pm25_raw_24h": 99.3
+    "pm25_raw_24h": 81.8
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
     "date": "2026-12-13",
-    "pm25": 62.0,
-    "aqi": 156,
+    "pm25": 64.8,
+    "aqi": 157,
     "category": "Unhealthy",
-    "model": "XGBoost",
-    "pm25_raw_24h": 99.0
+    "model": "LightGBM",
+    "pm25_raw_24h": 86.2
    }
   ],
   "Karachi West": [
@@ -73,21 +73,21 @@
     "horizon": 0,
     "label": "Today",
     "date": "2026-12-12",
-    "pm25": 55.1,
-    "aqi": 149,
-    "category": "Unhealthy for Sensitive Groups",
+    "pm25": 71.2,
+    "aqi": 162,
+    "category": "Unhealthy",
     "model": "XGBoost",
-    "pm25_raw_24h": 88.0
+    "pm25_raw_24h": 78.1
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
     "date": "2026-12-13",
-    "pm25": 56.0,
-    "aqi": 151,
+    "pm25": 77.9,
+    "aqi": 167,
     "category": "Unhealthy",
-    "model": "XGBoost",
-    "pm25_raw_24h": 90.2
+    "model": "LightGBM",
+    "pm25_raw_24h": 84.1
    }
   ],
   "Korangi": [
@@ -95,21 +95,21 @@
     "horizon": 0,
     "label": "Today",
     "date": "2026-12-12",
-    "pm25": 67.9,
-    "aqi": 160,
+    "pm25": 85.1,
+    "aqi": 172,
     "category": "Unhealthy",
     "model": "XGBoost",
-    "pm25_raw_24h": 89.8
+    "pm25_raw_24h": 95.8
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
     "date": "2026-12-13",
-    "pm25": 68.1,
-    "aqi": 160,
+    "pm25": 75.5,
+    "aqi": 165,
     "category": "Unhealthy",
-    "model": "XGBoost",
-    "pm25_raw_24h": 95.8
+    "model": "LightGBM",
+    "pm25_raw_24h": 83.2
    }
   ],
   "Malir": [
@@ -117,56 +117,56 @@
     "horizon": 0,
     "label": "Today",
     "date": "2026-12-12",
-    "pm25": 58.0,
-    "aqi": 153,
+    "pm25": 67.3,
+    "aqi": 159,
     "category": "Unhealthy",
     "model": "XGBoost",
-    "pm25_raw_24h": 95.0
+    "pm25_raw_24h": 98.5
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
     "date": "2026-12-13",
-    "pm25": 57.9,
-    "aqi": 153,
+    "pm25": 59.6,
+    "aqi": 154,
     "category": "Unhealthy",
-    "model": "XGBoost",
-    "pm25_raw_24h": 97.1
+    "model": "LightGBM",
+    "pm25_raw_24h": 84.9
    }
   ]
  },
  "model_stats": {
   "overall|pred_lightgbm": {
-   "rmse": 15.23,
-   "mae": 9.38,
-   "r2": 0.77,
-   "aqi_mae": 12.34,
+   "rmse": 15.77,
+   "mae": 9.52,
+   "r2": 0.75,
+   "aqi_mae": 13.24,
    "aqi_category_accuracy": 0.82,
-   "aqi_category_f1_macro": 0.38,
-   "n": 7401
+   "aqi_category_f1_macro": 0.4,
+   "n": 7371
   },
   "overall|pred_xgboost": {
-   "rmse": 15.04,
-   "mae": 9.33,
-   "r2": 0.78,
-   "aqi_mae": 12.43,
-   "aqi_category_accuracy": 0.81,
-   "aqi_category_f1_macro": 0.38,
-   "n": 7401
+   "rmse": 15.85,
+   "mae": 9.61,
+   "r2": 0.75,
+   "aqi_mae": 13.36,
+   "aqi_category_accuracy": 0.82,
+   "aqi_category_f1_macro": 0.4,
+   "n": 7371
   },
   "overall|pred_persistence": {
-   "rmse": 19.69,
-   "mae": 11.82,
-   "r2": 0.61,
-   "aqi_mae": 15.62,
-   "aqi_category_accuracy": 0.75,
-   "aqi_category_f1_macro": 0.38,
-   "n": 6888
+   "rmse": 19.04,
+   "mae": 10.72,
+   "r2": 0.63,
+   "aqi_mae": 14.95,
+   "aqi_category_accuracy": 0.78,
+   "aqi_category_f1_macro": 0.43,
+   "n": 6841
   }
  },
  "best_model_per_horizon": {
   "0": "XGBoost",
-  "1": "XGBoost",
-  "2": "XGBoost"
+  "1": "LightGBM",
+  "2": "LightGBM"
  }
 }
