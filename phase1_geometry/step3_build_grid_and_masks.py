@@ -24,6 +24,12 @@ What it does
        district_fraction_1000m.tif  six float bands, fraction per district
        district_id_1000m.tif        one band, the district covering >50 %
   4. Saves grid_definition.json describing both grids.
+  5. Station-kernel weight: a 1 km Gaussian kernel (sigma = STATION_KERNEL_SIGMA_KM) around every
+     ground station in data/raw/ground/stations.csv, summed and scaled to 0-1, multiplied by the
+     built-up fraction (built_fraction_1000m.tif, made by Phase 2 step 2) ->
+       urban_station_weight_1000m.tif
+     Phase 2 step 7 uses it to average the satellite columns where people live and sensors are.
+     (Skipped with a note if stations.csv or built_fraction_1000m.tif do not exist yet.)
 
 Run:
     python phase1_geometry/step3_build_grid_and_masks.py
@@ -45,6 +51,8 @@ import config
 FINE = 100      # metres
 COARSE = 1000   # metres
 FACTOR = COARSE // FINE
+STATION_KERNEL_SIGMA_KM = 3.0
+URBAN_STATION_WEIGHT_FILE = config.GRID_DIR / "urban_station_weight_1000m.tif"
 
 
 def write_geotiff(path, array, transform, dtype, nodata=None, band_names=None):
@@ -61,6 +69,33 @@ def write_geotiff(path, array, transform, dtype, nodata=None, band_names=None):
         if band_names:
             for i, name in enumerate(band_names, start=1):
                 dst.set_band_description(i, name)
+
+
+def build_urban_station_weight(transform, shape, sigma_km=STATION_KERNEL_SIGMA_KM):
+    """Write urban_station_weight_1000m.tif = built-up fraction x station-density kernel (0-1).
+    Returns the path, or None when stations.csv / built_fraction_1000m.tif are not available yet."""
+    import pandas as pd
+    from pyproj import Transformer
+    stations_csv = config.RAW_DIR / "ground" / "stations.csv"
+    if not stations_csv.exists() or not config.BUILT_WEIGHT_FILE.exists():
+        print("      (urban_station_weight skipped: needs stations.csv and built_fraction_1000m.tif)")
+        return None
+    st = pd.read_csv(stations_csv).dropna(subset=["lat", "lon"])
+    sx, sy = Transformer.from_crs("EPSG:4326", config.CRS_UTM, always_xy=True).transform(st["lon"].to_numpy(), st["lat"].to_numpy())
+    rows, cols = shape
+    cx = transform.c + transform.a * (np.arange(cols) + 0.5)
+    cy = transform.f + transform.e * (np.arange(rows) + 0.5)
+    gx, gy = np.meshgrid(cx, cy)
+    sigma = sigma_km * 1000.0
+    density = np.zeros(shape, dtype="float64")
+    for x, y in zip(sx, sy):
+        density += np.exp(-((gx - x) ** 2 + (gy - y) ** 2) / (2 * sigma ** 2))
+    density /= density.max()
+    with rasterio.open(config.BUILT_WEIGHT_FILE) as src:
+        built = np.nan_to_num(src.read(1).astype("float64"), nan=0.0)
+    weight = (built * density).astype("float32")
+    write_geotiff(URBAN_STATION_WEIGHT_FILE, weight, transform, "float32")
+    return URBAN_STATION_WEIGHT_FILE
 
 
 def main():
@@ -134,6 +169,8 @@ def main():
     with open(config.GRID_DIR / "grid_definition.json", "w") as f:
         json.dump(grid_def, f, indent=2)
     print(f"[4/4] Saved grid definition and masks to {config.GRID_DIR}")
+    if build_urban_station_weight(transform_c, (height_c, width_c)):
+        print(f"[5/5] Saved {URBAN_STATION_WEIGHT_FILE.name} (station kernel sigma {STATION_KERNEL_SIGMA_KM} km x built-up fraction)")
 
 
 if __name__ == "__main__":

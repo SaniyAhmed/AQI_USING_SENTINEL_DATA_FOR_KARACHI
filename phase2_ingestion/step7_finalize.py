@@ -30,6 +30,11 @@ itself), so nothing leaks from the future, and `p_complete_level` /
 `p_age_days` tell the model how stale the number is. Gradient-boosted trees
 can use the plain `p_mean` (they accept empty values) - use whichever you like.
 
+Station-kernel weighting: when data/processed/grid/urban_station_weight_1000m.tif exists (built-up
+fraction x Gaussian station density, made by phase1_geometry/step3_build_grid_and_masks.py - built here
+on demand if missing), `p_urban_mean` is recomputed from the saved gap-filled monthly grids with that
+weight, so it reflects where people live and sensors are deployed. The plain `p_mean` is unchanged.
+
 Run:
     python phase2_ingestion/step7_finalize.py
 """
@@ -40,9 +45,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import pandas as pd
+import rasterio
+import xarray as xr
 
 import config
 from cache_io import atomic_csv, atomic_write, pipeline_lock
+from spatial_utils import load_grid, zonal_timeseries
 
 PRODUCT_COLUMNS = ["mean", "urban_mean", "std", "observed_fraction", "valid_fraction"]
 
@@ -74,8 +82,41 @@ def complete_district_series(g):
     return out.reset_index()
 
 
-def build_product_frame(key, path):
+def station_weight():
+    """The urban x station-kernel weight raster on the 1 km grid (built on demand), or None if unavailable."""
+    path = config.GRID_DIR / "urban_station_weight_1000m.tif"
+    if not path.exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase1_geometry"))
+        from step3_build_grid_and_masks import build_urban_station_weight
+        grid = load_grid(1000)
+        if build_urban_station_weight(grid["transform"], grid["shape"]) is None:
+            return None
+    with rasterio.open(path) as src:
+        return src.read(1)
+
+
+def reweight_urban_mean(key, t, weight):
+    """Replace urban_mean by the station-kernel-weighted district mean of the saved gap-filled grids."""
+    grid = load_grid(1000)
+    ids = grid["ids"]
+    new = {}
+    for nc in sorted((config.SATELLITE_DIR / key).glob(f"{key}_*.nc")):
+        with xr.open_dataset(nc) as ds:
+            dates = pd.DatetimeIndex(ds["time"].values)
+            mean = zonal_timeseries(ds["value"].values, grid, extra_weight=weight)[0]
+        for i, d in enumerate(dates):
+            for k, did in enumerate(ids):
+                new[(d, did)] = mean[i, k]
+    idx = pd.MultiIndex.from_arrays([t["date"], t["district_id"]])
+    fresh = pd.Series(new).reindex(idx).to_numpy()
+    t["urban_mean"] = np.where(np.isfinite(fresh), fresh, t["urban_mean"])   # keep the old value where no grid exists
+    return t
+
+
+def build_product_frame(key, path, weight=None):
     t = pd.read_csv(path, parse_dates=["date"]).sort_values(["district_id", "date"])
+    if weight is not None:
+        t = reweight_urban_mean(key, t, weight)
     parts = []
     for did, g in t.groupby("district_id", sort=False):
         parts.append(complete_district_series(g).assign(district_id=did))
@@ -90,11 +131,13 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from products import PRODUCTS
     frames = []
+    weight = station_weight()
+    print("urban_mean weighting:", "built-up fraction x station kernel" if weight is not None else "built-up fraction only (no station weight available)")
     for key in PRODUCTS:
         path = config.DISTRICT_DAILY_DIR / f"{key}.csv"
         if not path.exists():
             raise SystemExit(f"{path} is missing - run steps 3 and 4 first.")
-        frames.append(build_product_frame(key, path))
+        frames.append(build_product_frame(key, path, weight))
     table = frames[0]
     for f in frames[1:]:
         table = table.merge(f.drop(columns="district"), on=["date", "district_id"],

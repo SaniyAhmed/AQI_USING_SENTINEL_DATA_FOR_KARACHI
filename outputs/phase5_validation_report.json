@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T20:51:16",
+  "generated": "2026-12-12T21:16:00",
   "failures": 0,
   "warnings": 0,
   "checks": [
@@ -19,7 +19,7 @@
       "detail": ""
     },
     {
-      "check": "LightGBM beats the persistence baseline overall (RMSE 15.84 vs 19.04, MAE 9.54 vs 10.72)",
+      "check": "LightGBM beats the persistence baseline overall (RMSE 15.77 vs 19.04, MAE 9.52 vs 10.72)",
       "status": "PASS",
       "detail": ""
     },
@@ -29,7 +29,7 @@
       "detail": "3/3 horizons"
     },
     {
-      "check": "XGBoost beats the persistence baseline overall (RMSE 15.91 vs 19.04, MAE 9.63 vs 10.72)",
+      "check": "XGBoost beats the persistence baseline overall (RMSE 15.85 vs 19.04, MAE 9.61 vs 10.72)",
       "status": "PASS",
       "detail": ""
     },
@@ -39,9 +39,9 @@
       "detail": "3/3 horizons"
     },
     {
-      "check": "feature importance: physically-expected drivers (AOD/PBLH/ventilation/humidity/recent ground PM2.5/CAMS) appear in the top 15: ['g_pm25_city_lag1', 'g_pm25_roll3_mean', 'g_aqi_pm25_roll3_mean', 'g_pm25_lag1', 'g_aqi_pm25_lag1', 'rh_mean', 'cams_pm25', 'g_aqi_pm25_roll7_mean']",
+      "check": "feature importance: physically-expected drivers (AOD/PBLH/ventilation/humidity/recent ground PM2.5/CAMS) appear in the top 15: ['g_pm25_city_lag1', 'g_pm25_roll3_mean', 'g_pm25_lag1', 'g_aqi_pm25_roll3_mean', 'g_aqi_pm25_lag1', 'rh_mean', 'cams_pm25', 'g_aqi_pm25_roll7_mean', 'blh_min']",
       "status": "PASS",
-      "detail": "['td_mean', 'g_pm25_city_lag1', 'doy_cos', 'g_pm25_roll3_mean', 'u10_mean', 'g_aqi_pm25_roll3_mean', 'wind_cos', 'g_pm25_lag1', 'wind_dir_cos', 'o3_roll7_mean', 'g_aqi_pm25_lag1', 'rh_mean', 'cams_pm25', 'g_aqi_pm25_roll7_mean', 'wind_dir_sin']"
+      "detail": "['td_mean', 'g_pm25_city_lag1', 'doy_cos', 'g_pm25_roll3_mean', 'u10_mean', 'wind_cos', 'g_pm25_lag1', 'g_aqi_pm25_roll3_mean', 'wind_dir_cos', 'o3_roll7_mean', 'g_aqi_pm25_lag1', 'rh_mean', 'cams_pm25', 'g_aqi_pm25_roll7_mean', 'blh_min']"
     }
   ],
   "metrics": {
@@ -55,21 +55,21 @@
       "n": 2321
     },
     "0|pred_lightgbm": {
-      "rmse": 14.604294827734465,
-      "mae": 8.593050978033032,
-      "r2": 0.7838947872007086,
-      "aqi_mae": 11.794871794871796,
-      "aqi_category_accuracy": 0.833943833943834,
-      "aqi_category_f1_macro": 0.42643660307830844,
+      "rmse": 14.62598858442321,
+      "mae": 8.627838763733243,
+      "r2": 0.7832522890966584,
+      "aqi_mae": 11.838420838420838,
+      "aqi_category_accuracy": 0.8355718355718356,
+      "aqi_category_f1_macro": 0.42905654855219577,
       "n": 2457
     },
     "0|pred_xgboost": {
-      "rmse": 14.601050281598882,
-      "mae": 8.52588571457729,
-      "r2": 0.7839907980598113,
-      "aqi_mae": 11.595848595848596,
-      "aqi_category_accuracy": 0.833943833943834,
-      "aqi_category_f1_macro": 0.4249223212447206,
+      "rmse": 14.526909279070964,
+      "mae": 8.519361059636763,
+      "r2": 0.7861789253189662,
+      "aqi_mae": 11.65852665852666,
+      "aqi_category_accuracy": 0.8359788359788359,
+      "aqi_category_f1_macro": 0.42857732742591764,
       "n": 2457
     },
     "1|pred_persistence": {
@@ -82,21 +82,21 @@
       "n": 2275
     },
     "1|pred_lightgbm": {
-      "rmse": 16.216423083846276,
-      "mae": 9.808634620114473,
-      "r2": 0.7335509400822036,
-      "aqi_mae": 13.621896621896623,
-      "aqi_category_accuracy": 0.8148148148148148,
-      "aqi_category_f1_macro": 0.4005133254636671,
+      "rmse": 16.093277668690845,
+      "mae": 9.785000444287439,
+      "r2": 0.7375823340548706,
+      "aqi_mae": 13.656491656491657,
+      "aqi_category_accuracy": 0.8184778184778185,
+      "aqi_category_f1_macro": 0.3883947095472055,
       "n": 2457
     },
     "1|pred_xgboost": {
-      "rmse": 16.275698504623822,
-      "mae": 9.9607688909165,
-      "r2": 0.7315994930193697,
-      "aqi_mae": 13.899470899470899,
-      "aqi_category_accuracy": 0.8115588115588116,
-      "aqi_category_f1_macro": 0.38764747860720467,
+      "rmse": 16.306275297761836,
+      "mae": 9.995576265222521,
+      "r2": 0.7305900695811915,
+      "aqi_mae": 13.948717948717949,
+      "aqi_category_accuracy": 0.8103378103378104,
+      "aqi_category_f1_macro": 0.3826597715138529,
       "n": 2457
     },
     "2|pred_persistence": {
@@ -109,21 +109,21 @@
       "n": 2245
     },
     "2|pred_lightgbm": {
-      "rmse": 16.62375293162163,
-      "mae": 10.22265149250285,
-      "r2": 0.7199973055665865,
-      "aqi_mae": 14.375661375661375,
-      "aqi_category_accuracy": 0.8103378103378104,
-      "aqi_category_f1_macro": 0.38913456278901215,
+      "rmse": 16.535962237509963,
+      "mae": 10.147750928171392,
+      "r2": 0.7229469069854382,
+      "aqi_mae": 14.222222222222221,
+      "aqi_category_accuracy": 0.8091168091168092,
+      "aqi_category_f1_macro": 0.37920692768499276,
       "n": 2457
     },
     "2|pred_xgboost": {
-      "rmse": 16.782319328764864,
-      "mae": 10.400037594280624,
-      "r2": 0.7146301938652135,
-      "aqi_mae": 14.635734635734636,
-      "aqi_category_accuracy": 0.8074888074888075,
-      "aqi_category_f1_macro": 0.37173774163495493,
+      "rmse": 16.632270441471494,
+      "mae": 10.308490725476673,
+      "r2": 0.7197103021805695,
+      "aqi_mae": 14.474155474155474,
+      "aqi_category_accuracy": 0.8111518111518111,
+      "aqi_category_f1_macro": 0.37121170616481786,
       "n": 2457
     },
     "overall|pred_persistence": {
@@ -136,45 +136,45 @@
       "n": 6841
     },
     "overall|pred_lightgbm": {
-      "rmse": 15.838844303181686,
-      "mae": 9.54144569688345,
-      "r2": 0.7458143442831662,
-      "aqi_mae": 13.264143264143264,
-      "aqi_category_accuracy": 0.8196988196988197,
-      "aqi_category_f1_macro": 0.40544088460940614,
+      "rmse": 15.77287941704174,
+      "mae": 9.520196712064022,
+      "r2": 0.7479271767123225,
+      "aqi_mae": 13.239044905711573,
+      "aqi_category_accuracy": 0.8210554877221544,
+      "aqi_category_f1_macro": 0.3996297497168064,
       "n": 7371
     },
     "overall|pred_xgboost": {
-      "rmse": 15.91367622719347,
-      "mae": 9.628897399924806,
-      "r2": 0.7434068283147982,
-      "aqi_mae": 13.37701804368471,
-      "aqi_category_accuracy": 0.8176638176638177,
-      "aqi_category_f1_macro": 0.3951245881306306,
+      "rmse": 15.848849877588409,
+      "mae": 9.607809350111987,
+      "r2": 0.7454930990269091,
+      "aqi_mae": 13.360466693800028,
+      "aqi_category_accuracy": 0.8191561524894858,
+      "aqi_category_f1_macro": 0.39500096263379153,
       "n": 7371
     }
   },
   "top_features": {
-    "td_mean": 0.3084,
-    "g_pm25_city_lag1": 0.0962,
-    "doy_cos": 0.0864,
-    "g_pm25_roll3_mean": 0.0457,
-    "u10_mean": 0.0409,
-    "g_aqi_pm25_roll3_mean": 0.0372,
-    "wind_cos": 0.0358,
-    "g_pm25_lag1": 0.0309,
-    "wind_dir_cos": 0.0305,
-    "o3_roll7_mean": 0.0255,
-    "g_aqi_pm25_lag1": 0.0219,
-    "rh_mean": 0.016,
-    "cams_pm25": 0.0144,
-    "g_aqi_pm25_roll7_mean": 0.0143,
-    "wind_dir_sin": 0.0113,
-    "blh_min": 0.0098,
-    "wind_sin": 0.008,
-    "blh_mean": 0.0074,
-    "g_pm25_roll7_mean": 0.006,
-    "o3_roll3_mean": 0.0059
+    "td_mean": 0.3105,
+    "g_pm25_city_lag1": 0.099,
+    "doy_cos": 0.0783,
+    "g_pm25_roll3_mean": 0.0518,
+    "u10_mean": 0.042,
+    "wind_cos": 0.0371,
+    "g_pm25_lag1": 0.0322,
+    "g_aqi_pm25_roll3_mean": 0.0321,
+    "wind_dir_cos": 0.0301,
+    "o3_roll7_mean": 0.0253,
+    "g_aqi_pm25_lag1": 0.0216,
+    "rh_mean": 0.0155,
+    "cams_pm25": 0.0147,
+    "g_aqi_pm25_roll7_mean": 0.014,
+    "blh_min": 0.0102,
+    "wind_dir_sin": 0.0094,
+    "blh_mean": 0.0083,
+    "wind_sin": 0.0081,
+    "rh_min": 0.0053,
+    "vent_mean": 0.0049
   },
   "best_model_per_horizon": {
     "0": "XGBoost",
