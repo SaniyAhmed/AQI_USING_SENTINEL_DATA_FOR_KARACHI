@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-12T20:11:26",
+  "generated": "2026-12-12T20:51:16",
   "failures": 0,
   "warnings": 0,
   "checks": [
     {
-      "check": "coverage: out-of-fold predictions exist for all 7401 target rows, every horizon",
+      "check": "coverage: out-of-fold predictions exist for all 7371 target rows, every horizon",
       "status": "PASS",
-      "detail": "got 7401 rows"
+      "detail": "got 7371 rows"
     },
     {
       "check": "zero leakage: no target or identifier column is among the model features",
@@ -19,7 +19,7 @@
       "detail": ""
     },
     {
-      "check": "LightGBM beats the persistence baseline overall (RMSE 15.09 vs 19.69, MAE 9.31 vs 11.82)",
+      "check": "LightGBM beats the persistence baseline overall (RMSE 15.84 vs 19.04, MAE 9.54 vs 10.72)",
       "status": "PASS",
       "detail": ""
     },
@@ -29,7 +29,7 @@
       "detail": "3/3 horizons"
     },
     {
-      "check": "XGBoost beats the persistence baseline overall (RMSE 15.09 vs 19.69, MAE 9.33 vs 11.82)",
+      "check": "XGBoost beats the persistence baseline overall (RMSE 15.91 vs 19.04, MAE 9.63 vs 10.72)",
       "status": "PASS",
       "detail": ""
     },
@@ -39,146 +39,146 @@
       "detail": "3/3 horizons"
     },
     {
-      "check": "feature importance: physically-expected drivers (AOD/PBLH/ventilation/humidity/recent ground PM2.5/CAMS) appear in the top 15: ['g_pm25_city_lag1', 'g_pm25_roll3_mean', 'g_aqi_pm25_roll7_mean', 'g_aqi_pm25_lag1', 'g_aqi_pm25_roll3_mean', 'g_pm25_lag1', 'g_pm25_roll7_mean', 'vent_mean', 'cams_pm25']",
+      "check": "feature importance: physically-expected drivers (AOD/PBLH/ventilation/humidity/recent ground PM2.5/CAMS) appear in the top 15: ['g_pm25_city_lag1', 'g_pm25_roll3_mean', 'g_aqi_pm25_roll3_mean', 'g_pm25_lag1', 'g_aqi_pm25_lag1', 'rh_mean', 'cams_pm25', 'g_aqi_pm25_roll7_mean']",
       "status": "PASS",
-      "detail": "['td_mean', 'g_pm25_city_lag1', 'doy_cos', 'g_pm25_roll3_mean', 'o3_roll7_mean', 'g_aqi_pm25_roll7_mean', 'g_aqi_pm25_lag1', 'g_aqi_pm25_roll3_mean', 'g_pm25_lag1', 'g_pm25_roll7_mean', 'ws_mean', 'wind_steadiness', 'o3_roll3_mean', 'vent_mean', 'cams_pm25']"
+      "detail": "['td_mean', 'g_pm25_city_lag1', 'doy_cos', 'g_pm25_roll3_mean', 'u10_mean', 'g_aqi_pm25_roll3_mean', 'wind_cos', 'g_pm25_lag1', 'wind_dir_cos', 'o3_roll7_mean', 'g_aqi_pm25_lag1', 'rh_mean', 'cams_pm25', 'g_aqi_pm25_roll7_mean', 'wind_dir_sin']"
     }
   ],
   "metrics": {
     "0|pred_persistence": {
-      "rmse": 16.355927845923432,
-      "mae": 9.451896959314775,
-      "r2": 0.7322085199519486,
-      "aqi_mae": 12.38372591006424,
-      "aqi_category_accuracy": 0.7948608137044968,
-      "aqi_category_f1_macro": 0.47386085170249853,
-      "n": 2335
+      "rmse": 15.613778627310369,
+      "mae": 8.470779836277467,
+      "r2": 0.7530441904044184,
+      "aqi_mae": 11.675570874623007,
+      "aqi_category_accuracy": 0.8181818181818182,
+      "aqi_category_f1_macro": 0.504000978446242,
+      "n": 2321
     },
     "0|pred_lightgbm": {
-      "rmse": 13.97073361434425,
-      "mae": 8.474610837924217,
-      "r2": 0.806088977162817,
-      "aqi_mae": 11.042967166599109,
-      "aqi_category_accuracy": 0.8301580867450344,
-      "aqi_category_f1_macro": 0.3944938355954449,
-      "n": 2467
+      "rmse": 14.604294827734465,
+      "mae": 8.593050978033032,
+      "r2": 0.7838947872007086,
+      "aqi_mae": 11.794871794871796,
+      "aqi_category_accuracy": 0.833943833943834,
+      "aqi_category_f1_macro": 0.42643660307830844,
+      "n": 2457
     },
     "0|pred_xgboost": {
-      "rmse": 13.998012434351805,
-      "mae": 8.561728550475284,
-      "r2": 0.8053309886058484,
-      "aqi_mae": 11.246858532630725,
-      "aqi_category_accuracy": 0.8252938792055128,
-      "aqi_category_f1_macro": 0.3863281458344053,
-      "n": 2467
+      "rmse": 14.601050281598882,
+      "mae": 8.52588571457729,
+      "r2": 0.7839907980598113,
+      "aqi_mae": 11.595848595848596,
+      "aqi_category_accuracy": 0.833943833943834,
+      "aqi_category_f1_macro": 0.4249223212447206,
+      "n": 2457
     },
     "1|pred_persistence": {
-      "rmse": 20.579019165609324,
-      "mae": 12.474118638149282,
-      "r2": 0.5780818896938726,
-      "aqi_mae": 16.493234395460497,
-      "aqi_category_accuracy": 0.7363596682671323,
-      "aqi_category_f1_macro": 0.35577755566364266,
-      "n": 2291
+      "rmse": 19.88238327639558,
+      "mae": 11.268751824175824,
+      "r2": 0.6007510047803282,
+      "aqi_mae": 15.772747252747253,
+      "aqi_category_accuracy": 0.7643956043956044,
+      "aqi_category_f1_macro": 0.41150911940224816,
+      "n": 2275
     },
     "1|pred_lightgbm": {
-      "rmse": 15.43257295860133,
-      "mae": 9.587623829472587,
-      "r2": 0.7633858291305821,
-      "aqi_mae": 12.602756384272396,
-      "aqi_category_accuracy": 0.8167815160113499,
-      "aqi_category_f1_macro": 0.37815948120392934,
-      "n": 2467
+      "rmse": 16.216423083846276,
+      "mae": 9.808634620114473,
+      "r2": 0.7335509400822036,
+      "aqi_mae": 13.621896621896623,
+      "aqi_category_accuracy": 0.8148148148148148,
+      "aqi_category_f1_macro": 0.4005133254636671,
+      "n": 2457
     },
     "1|pred_xgboost": {
-      "rmse": 15.47738421461769,
-      "mae": 9.595511011096598,
-      "r2": 0.7620097304015954,
-      "aqi_mae": 12.657478719092014,
-      "aqi_category_accuracy": 0.8163761653830564,
-      "aqi_category_f1_macro": 0.377566148744185,
-      "n": 2467
+      "rmse": 16.275698504623822,
+      "mae": 9.9607688909165,
+      "r2": 0.7315994930193697,
+      "aqi_mae": 13.899470899470899,
+      "aqi_category_accuracy": 0.8115588115588116,
+      "aqi_category_f1_macro": 0.38764747860720467,
+      "n": 2457
     },
     "2|pred_persistence": {
-      "rmse": 21.803941095354336,
-      "mae": 13.613680636604775,
-      "r2": 0.5167909635929798,
-      "aqi_mae": 18.068081343943412,
-      "aqi_category_accuracy": 0.7117595048629531,
-      "aqi_category_f1_macro": 0.31603533178483484,
-      "n": 2262
+      "rmse": 21.254710303217326,
+      "mae": 12.492832873051226,
+      "r2": 0.5346537628995764,
+      "aqi_mae": 17.494877505567928,
+      "aqi_category_accuracy": 0.7434298440979955,
+      "aqi_category_f1_macro": 0.37448993673170805,
+      "n": 2245
     },
     "2|pred_lightgbm": {
-      "rmse": 15.800606933091103,
-      "mae": 9.861169253361156,
-      "r2": 0.7519657743339899,
-      "aqi_mae": 13.117146331576814,
-      "aqi_category_accuracy": 0.8078638021888934,
-      "aqi_category_f1_macro": 0.37163392961827735,
-      "n": 2467
+      "rmse": 16.62375293162163,
+      "mae": 10.22265149250285,
+      "r2": 0.7199973055665865,
+      "aqi_mae": 14.375661375661375,
+      "aqi_category_accuracy": 0.8103378103378104,
+      "aqi_category_f1_macro": 0.38913456278901215,
+      "n": 2457
     },
     "2|pred_xgboost": {
-      "rmse": 15.74321159630589,
-      "mae": 9.843541587956386,
-      "r2": 0.7537644586494584,
-      "aqi_mae": 13.228212403729225,
-      "aqi_category_accuracy": 0.7985407377381435,
-      "aqi_category_f1_macro": 0.3665338747216507,
-      "n": 2467
+      "rmse": 16.782319328764864,
+      "mae": 10.400037594280624,
+      "r2": 0.7146301938652135,
+      "aqi_mae": 14.635734635734636,
+      "aqi_category_accuracy": 0.8074888074888075,
+      "aqi_category_f1_macro": 0.37173774163495493,
+      "n": 2457
     },
     "overall|pred_persistence": {
-      "rmse": 19.689303224372896,
-      "mae": 11.823828513356563,
-      "r2": 0.6106188678681674,
-      "aqi_mae": 15.617305458768874,
-      "aqi_category_accuracy": 0.7481126596980255,
-      "aqi_category_f1_macro": 0.38286775419790126,
-      "n": 6888
+      "rmse": 19.037551335611223,
+      "mae": 10.721166525361788,
+      "r2": 0.6312276893330526,
+      "aqi_mae": 14.947814646981435,
+      "aqi_category_accuracy": 0.7757637772255518,
+      "aqi_category_f1_macro": 0.43133871580574756,
+      "n": 6841
     },
     "overall|pred_lightgbm": {
-      "rmse": 15.088681025850336,
-      "mae": 9.307801306919322,
-      "r2": 0.7738135268757964,
-      "aqi_mae": 12.254289960816106,
-      "aqi_category_accuracy": 0.8182678016484259,
-      "aqi_category_f1_macro": 0.38147647146401825,
-      "n": 7401
+      "rmse": 15.838844303181686,
+      "mae": 9.54144569688345,
+      "r2": 0.7458143442831662,
+      "aqi_mae": 13.264143264143264,
+      "aqi_category_accuracy": 0.8196988196988197,
+      "aqi_category_f1_macro": 0.40544088460940614,
+      "n": 7371
     },
     "overall|pred_xgboost": {
-      "rmse": 15.092409633159145,
-      "mae": 9.333593716509423,
-      "r2": 0.773701725885634,
-      "aqi_mae": 12.377516551817322,
-      "aqi_category_accuracy": 0.8134035941089042,
-      "aqi_category_f1_macro": 0.3768323693676317,
-      "n": 7401
+      "rmse": 15.91367622719347,
+      "mae": 9.628897399924806,
+      "r2": 0.7434068283147982,
+      "aqi_mae": 13.37701804368471,
+      "aqi_category_accuracy": 0.8176638176638177,
+      "aqi_category_f1_macro": 0.3951245881306306,
+      "n": 7371
     }
   },
   "top_features": {
-    "td_mean": 0.16,
-    "g_pm25_city_lag1": 0.1374,
-    "doy_cos": 0.1043,
-    "g_pm25_roll3_mean": 0.0634,
-    "o3_roll7_mean": 0.0631,
-    "g_aqi_pm25_roll7_mean": 0.0487,
-    "g_aqi_pm25_lag1": 0.0376,
-    "g_aqi_pm25_roll3_mean": 0.0365,
-    "g_pm25_lag1": 0.0358,
-    "g_pm25_roll7_mean": 0.0186,
-    "ws_mean": 0.0182,
-    "wind_steadiness": 0.0151,
-    "o3_roll3_mean": 0.0147,
-    "vent_mean": 0.0143,
-    "cams_pm25": 0.0119,
-    "blh_min": 0.0103,
-    "vent_min": 0.0093,
-    "u10_mean": 0.0092,
-    "o3_lag2": 0.0084,
-    "o3_lag3": 0.0078
+    "td_mean": 0.3084,
+    "g_pm25_city_lag1": 0.0962,
+    "doy_cos": 0.0864,
+    "g_pm25_roll3_mean": 0.0457,
+    "u10_mean": 0.0409,
+    "g_aqi_pm25_roll3_mean": 0.0372,
+    "wind_cos": 0.0358,
+    "g_pm25_lag1": 0.0309,
+    "wind_dir_cos": 0.0305,
+    "o3_roll7_mean": 0.0255,
+    "g_aqi_pm25_lag1": 0.0219,
+    "rh_mean": 0.016,
+    "cams_pm25": 0.0144,
+    "g_aqi_pm25_roll7_mean": 0.0143,
+    "wind_dir_sin": 0.0113,
+    "blh_min": 0.0098,
+    "wind_sin": 0.008,
+    "blh_mean": 0.0074,
+    "g_pm25_roll7_mean": 0.006,
+    "o3_roll3_mean": 0.0059
   },
   "best_model_per_horizon": {
-    "0": "LightGBM",
+    "0": "XGBoost",
     "1": "LightGBM",
-    "2": "XGBoost"
+    "2": "LightGBM"
   }
 }
