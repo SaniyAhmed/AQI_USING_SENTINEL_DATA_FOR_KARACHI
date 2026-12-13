@@ -71,14 +71,17 @@ def xgb_predict(model_path, x, feature_cols):
 def extended_ground_features(issue_date):
     """Ground-history features (g_pm25_lag1.. g_pm25_city_lag1) for ONE issue date not yet in the
     ground tables, by extending the continuous daily index one day further before differencing."""
-    wide, days, ids = ds4.district_ground()
-    if issue_date <= days.max():
-        raise SystemExit(f"issue date {issue_date.date()} already has ground data - this is for a live/future issue date only")
+    # Ground tables may already hold a partial issue day (the OpenAQ pull runs up to "now"); features only
+    # use days <= issue-1, so drop the issue day and later instead of aborting.
+    d = pd.read_csv(ds4.GROUND / "district_daily.csv", parse_dates=["date"])
+    d = d[d["date"] < issue_date]
+    wide, days, ids = ds4.district_ground(d)
     if issue_date > days.max() + pd.Timedelta(days=1):
         raise SystemExit(f"ground data ends {days.max().date()}, too far behind {issue_date.date()} for a 1-day extension")
     ext_days = pd.date_range(days[0], issue_date)
     wide_ext = {k: v.reindex(ext_days) for k, v in wide.items()}
     sd = pd.read_csv(ds4.GROUND / "station_daily.csv", parse_dates=["date"])
+    sd = sd[sd["date"] < issue_date]
     hist = ds4.ground_history_features(wide_ext, ext_days, ids, sd)
     return hist.xs(issue_date, level="date").reset_index()
 
