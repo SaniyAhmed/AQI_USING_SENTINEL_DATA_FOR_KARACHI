@@ -1,61 +1,61 @@
-district_id,district,month,alpha,beta,n_samples,method
-1,Karachi Central,1,34.1025,0.1624,18,linear_regression
-1,Karachi Central,2,30.6948,0.3756,69,linear_regression
-1,Karachi Central,3,28.3102,-0.0697,84,linear_regression
-1,Karachi Central,4,12.9042,0.5403,33,linear_regression
-1,Karachi Central,6,3.0858,1.6716,30,linear_regression
-1,Karachi Central,7,23.5435,0.2638,93,linear_regression
-1,Karachi Central,8,12.659,1.0913,87,linear_regression
-1,Karachi Central,9,17.5196,0.7612,87,linear_regression
-1,Karachi Central,10,26.7614,0.2349,75,linear_regression
-1,Karachi Central,11,-16.2013,1.0842,63,linear_regression
-1,Karachi Central,12,-3.0468,0.8036,66,linear_regression
-2,Karachi East,1,9.4555,0.6297,93,linear_regression
-2,Karachi East,2,30.8709,0.3046,84,linear_regression
-2,Karachi East,3,18.7005,0.387,93,linear_regression
-2,Karachi East,4,16.1823,0.6259,90,linear_regression
-2,Karachi East,5,27.8921,0.0497,93,linear_regression
-2,Karachi East,6,5.9544,1.3248,123,linear_regression
-2,Karachi East,7,16.3155,0.7777,186,linear_regression
-2,Karachi East,8,19.5148,0.5226,186,linear_regression
-2,Karachi East,9,14.7764,0.8606,147,linear_regression
-2,Karachi East,10,19.5431,0.5218,108,linear_regression
-2,Karachi East,11,14.1517,0.5925,90,linear_regression
-2,Karachi East,12,29.7586,0.3274,93,linear_regression
-3,Karachi South,1,28.3682,0.3929,315,linear_regression
-3,Karachi South,2,33.7875,0.2272,261,linear_regression
-3,Karachi South,3,20.226,0.4406,204,linear_regression
-3,Karachi South,4,7.2762,0.9269,255,linear_regression
-3,Karachi South,5,9.9158,0.6374,258,linear_regression
-3,Karachi South,6,8.2993,0.8952,240,linear_regression
-3,Karachi South,7,7.0006,1.0583,390,linear_regression
-3,Karachi South,8,11.8537,0.6939,426,linear_regression
-3,Karachi South,9,-2.1418,1.8768,303,linear_regression
-3,Karachi South,10,13.8071,0.7841,285,linear_regression
-3,Karachi South,11,7.447,0.9333,234,linear_regression
-3,Karachi South,12,9.522,0.6556,177,linear_regression
-4,Karachi West,1,62.2087,0.1245,36,linear_regression
-4,Karachi West,6,14.4996,0.9431,18,linear_regression
-4,Karachi West,7,26.9749,0.0695,90,linear_regression
-4,Karachi West,8,17.816,0.7839,84,linear_regression
-4,Karachi West,9,20.507,0.6936,96,linear_regression
-4,Karachi West,10,17.7919,0.6408,90,linear_regression
-4,Karachi West,11,-21.0028,1.2823,63,linear_regression
-4,Karachi West,12,-33.07,1.2848,69,linear_regression
-5,Korangi,1,-17.7805,1.1721,90,linear_regression
-5,Korangi,2,20.4799,0.5546,84,linear_regression
-5,Korangi,3,2.2782,0.9497,93,linear_regression
-5,Korangi,4,14.0116,0.4697,81,linear_regression
-5,Korangi,11,83.3459,0.0194,36,linear_regression
-5,Korangi,12,-17.7716,1.1876,93,linear_regression
-6,Malir,1,17.4564,0.5114,87,linear_regression
-6,Malir,2,18.3325,0.4605,72,linear_regression
-6,Malir,3,6.9871,0.6982,93,linear_regression
-6,Malir,4,22.8063,0.0948,90,linear_regression
-6,Malir,5,13.7576,0.4418,93,linear_regression
-6,Malir,6,17.9975,0.2544,84,linear_regression
-6,Malir,7,17.1172,0.4937,93,linear_regression
-6,Malir,8,18.2558,0.3088,90,linear_regression
-6,Malir,9,10.388,0.5271,54,linear_regression
-6,Malir,11,63.7399,0.0401,36,linear_regression
-6,Malir,12,42.9416,0.2028,90,linear_regression
+district_id,district,month,alpha,beta,w_blh,w_ws,w_t2m_max,n_samples,method
+1,Karachi Central,1,46.4299,0.4074,-0.001128,2.127769,-1.545431,18,ridge_weather
+1,Karachi Central,2,45.3842,0.3938,-0.033376,-4.141935,0.56139,69,ridge_weather
+1,Karachi Central,3,109.7068,0.0889,-0.043699,-1.751417,-1.821101,84,ridge_weather
+1,Karachi Central,4,-26.7041,0.277,0.014365,-2.925252,1.689371,33,ridge_weather
+1,Karachi Central,6,-24.064,1.1052,-0.021999,1.583045,1.317048,30,ridge_weather
+1,Karachi Central,7,78.6344,0.1689,0.007226,-1.559913,-1.566007,93,ridge_weather
+1,Karachi Central,8,46.1352,0.1964,-0.025308,-0.45804,-0.040369,87,ridge_weather
+1,Karachi Central,9,-0.2032,0.2376,-0.008239,-0.596246,1.058829,87,ridge_weather
+1,Karachi Central,10,22.1528,0.1889,0.022953,-1.116254,-0.126286,75,ridge_weather
+1,Karachi Central,11,39.8859,1.0876,0.017518,0.00371,-2.203257,63,ridge_weather
+1,Karachi Central,12,119.6187,0.7046,-0.002817,-1.081837,-4.126934,66,ridge_weather
+2,Karachi East,1,57.3298,0.5624,-0.114974,-1.252084,0.65529,93,ridge_weather
+2,Karachi East,2,107.7484,0.2625,0.005176,-6.6425,-1.813787,84,ridge_weather
+2,Karachi East,3,71.5596,0.4666,-0.029263,-1.762677,-1.03378,93,ridge_weather
+2,Karachi East,4,-39.2216,-0.0222,0.014541,-2.781055,2.368693,90,ridge_weather
+2,Karachi East,5,28.9266,0.1476,-0.020603,0.850471,0.097242,93,ridge_weather
+2,Karachi East,6,28.0974,0.6639,-0.022516,1.481094,-0.080126,123,ridge_weather
+2,Karachi East,7,5.2909,0.2585,-0.02951,2.530119,0.757259,186,ridge_weather
+2,Karachi East,8,37.8571,0.4356,-0.02295,1.346939,-0.293464,186,ridge_weather
+2,Karachi East,9,0.543,0.3658,-0.007094,-0.259331,0.868448,147,ridge_weather
+2,Karachi East,10,94.5705,0.8834,-0.05755,3.603643,-1.907928,108,ridge_weather
+2,Karachi East,11,-59.9517,0.7611,-0.079727,7.649053,2.453982,90,ridge_weather
+2,Karachi East,12,118.609,0.3398,-0.014719,0.199504,-3.157691,93,ridge_weather
+3,Karachi South,1,12.3618,0.4349,0.010633,0.242487,0.328103,315,ridge_weather
+3,Karachi South,2,55.589,0.148,-0.05647,-1.249303,0.43549,261,ridge_weather
+3,Karachi South,3,28.4015,0.3387,-0.020254,-1.634057,0.417141,204,ridge_weather
+3,Karachi South,4,-17.5784,0.6939,-0.012461,0.01926,1.153456,255,ridge_weather
+3,Karachi South,5,62.642,0.609,-0.02688,1.223035,-1.417958,258,ridge_weather
+3,Karachi South,6,50.9921,0.8805,-0.016988,0.281112,-1.003242,240,ridge_weather
+3,Karachi South,7,-70.13,0.6124,0.015607,-0.468026,2.431043,390,ridge_weather
+3,Karachi South,8,43.1731,0.6441,-0.005885,-0.57132,-0.794895,426,ridge_weather
+3,Karachi South,9,-71.2922,1.2043,-0.005315,-1.166052,2.924553,303,ridge_weather
+3,Karachi South,10,-75.1182,0.5331,0.008968,-1.06221,3.020277,285,ridge_weather
+3,Karachi South,11,-45.8141,0.981,0.002133,0.271705,1.662924,234,ridge_weather
+3,Karachi South,12,101.2519,0.5829,-0.028898,-1.772715,-2.691737,177,ridge_weather
+4,Karachi West,1,222.05,-0.1116,-0.258071,4.355731,-1.464444,36,ridge_weather
+4,Karachi West,6,45.5063,0.5066,-0.041944,0.738999,-0.086452,18,ridge_weather
+4,Karachi West,7,87.2285,0.2845,0.020545,-2.28925,-2.027803,90,ridge_weather
+4,Karachi West,8,-33.5737,0.1831,-0.012363,0.441749,2.100889,84,ridge_weather
+4,Karachi West,9,66.4346,1.1577,-0.005223,-0.245457,-1.549011,96,ridge_weather
+4,Karachi West,10,194.027,1.1974,-0.035597,2.533763,-5.306727,90,ridge_weather
+4,Karachi West,11,-44.5854,1.4629,-0.11431,10.094024,1.017367,63,ridge_weather
+4,Karachi West,12,13.6248,1.5793,0.035994,1.362038,-3.062647,69,ridge_weather
+5,Korangi,1,5.2831,1.2322,0.037955,-4.970648,-1.071202,90,ridge_weather
+5,Korangi,2,-42.6313,0.5809,0.025365,-5.325114,2.517112,84,ridge_weather
+5,Korangi,3,69.5299,1.1061,-0.033984,1.216585,-1.974061,93,ridge_weather
+5,Korangi,4,-37.7862,-0.1667,0.013428,-2.492818,2.266488,81,ridge_weather
+5,Korangi,11,-170.975,0.6313,-0.021567,8.370551,6.661521,36,ridge_weather
+5,Korangi,12,32.4984,1.2811,-0.031376,7.835799,-2.746037,93,ridge_weather
+6,Malir,1,-6.8332,0.4798,-0.048865,0.102431,2.108408,87,ridge_weather
+6,Malir,2,61.3724,0.4752,-0.015473,-1.712349,-0.950405,72,ridge_weather
+6,Malir,3,27.6493,0.6372,-0.036658,-1.138417,0.195346,93,ridge_weather
+6,Malir,4,-40.904,-0.3986,0.025173,-2.684887,2.193397,90,ridge_weather
+6,Malir,5,-58.0971,0.6073,-0.036071,1.970896,2.11649,93,ridge_weather
+6,Malir,6,-26.3024,0.2219,-0.00449,2.709076,0.854945,84,ridge_weather
+6,Malir,7,29.3599,-0.3946,-0.03828,1.62474,0.603789,93,ridge_weather
+6,Malir,8,66.1636,0.5671,-0.018213,-0.503824,-1.112945,90,ridge_weather
+6,Malir,9,-49.037,0.0933,-0.000785,1.9577,1.758971,54,ridge_weather
+6,Malir,11,7.8502,0.9919,-0.005342,5.660254,-1.165554,36,ridge_weather
+6,Malir,12,-2.5433,0.3811,0.049708,2.942029,0.216396,90,ridge_weather

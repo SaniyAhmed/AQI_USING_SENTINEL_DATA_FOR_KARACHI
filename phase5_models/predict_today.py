@@ -123,12 +123,16 @@ def main():
     if corr_path.exists():
         corr = pd.read_parquet(corr_path)
         out["month"] = pd.to_datetime(out["target_date"]).dt.month
-        out = out.merge(corr[["district_id", "month", "alpha", "beta"]],
+        wx = ["blh_mean", "ws_mean", "t2m_max"]                 # target-day weather for the weather-conditioned ridge terms
+        out = pd.concat([out, merged[wx].reset_index(drop=True)], axis=1)
+        out = out.merge(corr[["district_id", "month", "alpha", "beta", "w_blh", "w_ws", "w_t2m_max"]],
                         on=["district_id", "month"], how="left")
         out["alpha"] = out["alpha"].fillna(0.0)
         out["beta"]  = out["beta"].fillna(1.0)
-        out["pred_lightgbm_calibrated"] = (out["alpha"] + out["beta"] * out["pred_lightgbm"]).clip(lower=0)
-        out["pred_xgboost_calibrated"]  = (out["alpha"] + out["beta"] * out["pred_xgboost"]).clip(lower=0)
+        weather = (out["w_blh"].fillna(0.0) * out["blh_mean"].fillna(0.0) + out["w_ws"].fillna(0.0) * out["ws_mean"].fillna(0.0)
+                   + out["w_t2m_max"].fillna(0.0) * out["t2m_max"].fillna(0.0))
+        out["pred_lightgbm_calibrated"] = (out["alpha"] + out["beta"] * out["pred_lightgbm"] + weather).clip(lower=0)
+        out["pred_xgboost_calibrated"]  = (out["alpha"] + out["beta"] * out["pred_xgboost"] + weather).clip(lower=0)
         calibration_active = True
     else:
         out["pred_lightgbm_calibrated"] = out["pred_lightgbm"]
@@ -167,7 +171,7 @@ def main():
 
     out_path = config.FORECAST_DIR / f"prediction_{issue:%Y-%m-%d}.csv"
     # Drop intermediate join columns before saving
-    save_cols = [c for c in out.columns if c not in ["alpha", "beta", "month"]]
+    save_cols = [c for c in out.columns if c not in ["alpha", "beta", "month", "w_blh", "w_ws", "w_t2m_max", "blh_mean", "ws_mean", "t2m_max"]]
     out[save_cols].to_csv(out_path, index=False, float_format="%.4g")
     print(f"\nSaved {out_path}")
 
