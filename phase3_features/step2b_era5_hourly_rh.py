@@ -48,6 +48,10 @@ def fetch(point, district_id, start, end, tries=4):
 
 def main():
     start = pd.Timestamp(sys.argv[sys.argv.index("--start") + 1]) if "--start" in sys.argv else pd.Timestamp("2021-12-01")
+    old = None
+    if OUT.exists() and "--start" not in sys.argv:        # incremental: re-read the last few days (ERA5T can be revised)
+        old = pd.read_csv(OUT, parse_dates=["hour_utc"])
+        start = old["hour_utc"].max().normalize() - pd.Timedelta(days=5)
     init_ee()
     last = pd.Timestamp(ee.ImageCollection(HOURLY).aggregate_max("system:time_start").getInfo(), unit="ms") + pd.Timedelta(hours=1)
     end = min(last, pd.Timestamp(sys.argv[sys.argv.index("--end") + 1])) if "--end" in sys.argv else last
@@ -59,7 +63,11 @@ def main():
     print(f"ERA5 hourly RH: {start.date()} -> {end}, {len(jobs)} requests")
     with ThreadPoolExecutor(max_workers=4) as pool:
         parts = list(pool.map(lambda j: fetch(*j), jobs))
-    out = pd.concat(parts).drop_duplicates(["hour_utc", "district_id"]).sort_values(["district_id", "hour_utc"])
+    new = pd.concat(parts)
+    if old is not None:
+        old = old[old["hour_utc"] < new["hour_utc"].min()]
+        new = pd.concat([old, new])
+    out = new.drop_duplicates(["hour_utc", "district_id"], keep="last").sort_values(["district_id", "hour_utc"])
     config.MET_DIR.mkdir(parents=True, exist_ok=True)
     atomic_csv(out, OUT, float_format="%.4g")
     print(f"Saved {OUT}: {len(out)} rows, {out['hour_utc'].min()} -> {out['hour_utc'].max()}")

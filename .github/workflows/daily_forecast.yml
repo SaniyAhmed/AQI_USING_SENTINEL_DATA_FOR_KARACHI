@@ -81,6 +81,10 @@ jobs:
       - name: Refresh satellite data (Phase 2, through yesterday)
         run: python phase2_ingestion/run_phase2.py
 
+      # Hourly ERA5 relative humidity (incremental) - the low-cost-sensor humidity correction in step3_qc_daily.py
+      - name: Refresh hourly ERA5 humidity (Phase 3)
+        run: python phase3_features/step2b_era5_hourly_rh.py
+
       - name: Refresh ground-truth data (Phase 4)
         run: |
           python phase4_ground/step2_download.py
