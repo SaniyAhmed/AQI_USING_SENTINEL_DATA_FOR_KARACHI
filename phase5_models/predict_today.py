@@ -15,6 +15,7 @@ it - the live equivalent of feature_lib._wide's `until` parameter.
 Run:  python phase5_models/predict_today.py [--issue YYYY-MM-DD]   (default: today, Karachi time)
 """
 import argparse
+import datetime as dt
 import json
 import pickle
 import subprocess
@@ -33,7 +34,10 @@ import config
 import model_lib as ml
 import step3_postprocess as post
 import step4_dataset as ds4
-from step5_gfs_forecast import local_today
+
+
+def local_today():
+    return pd.Timestamp((dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=config.LOCAL_UTC_OFFSET_H)).date())
 
 TMP_DIR = config.MODEL_DIR / "_tmp"
 
@@ -67,17 +71,14 @@ def xgb_predict(model_path, x, feature_cols):
 def extended_ground_features(issue_date):
     """Ground-history features (g_pm25_lag1.. g_pm25_city_lag1) for ONE issue date not yet in the
     ground tables, by extending the continuous daily index one day further before differencing."""
-    # Ground tables may already hold a partial issue day (the OpenAQ pull runs up to "now"); features only
-    # use days <= issue-1, so drop the issue day and later instead of aborting.
-    d = pd.read_csv(ds4.GROUND / "district_daily.csv", parse_dates=["date"])
-    d = d[d["date"] < issue_date]
-    wide, days, ids = ds4.district_ground(d)
+    wide, days, ids = ds4.district_ground()
+    if issue_date <= days.max():
+        raise SystemExit(f"issue date {issue_date.date()} already has ground data - this is for a live/future issue date only")
     if issue_date > days.max() + pd.Timedelta(days=1):
         raise SystemExit(f"ground data ends {days.max().date()}, too far behind {issue_date.date()} for a 1-day extension")
     ext_days = pd.date_range(days[0], issue_date)
     wide_ext = {k: v.reindex(ext_days) for k, v in wide.items()}
     sd = pd.read_csv(ds4.GROUND / "station_daily.csv", parse_dates=["date"])
-    sd = sd[sd["date"] < issue_date]
     hist = ds4.ground_history_features(wide_ext, ext_days, ids, sd)
     return hist.xs(issue_date, level="date").reset_index()
 
@@ -106,34 +107,65 @@ def main():
     report = json.loads(config.PHASE5_REPORT.read_text(encoding="utf-8"))
     best = report["best_model_per_horizon"]
 
-    out = merged[["issue_date", "target_date", "district", "horizon"]].copy()
+    out = merged[["issue_date", "target_date", "district_id", "district", "horizon"]].copy()
     out["pred_lightgbm"] = np.nan
     out["pred_xgboost"] = np.nan
     for h in config.LIVE_HORIZONS:
         sel = (merged["horizon"] == h).to_numpy()
         out.loc[sel, "pred_lightgbm"] = lgb_predict(config.MODEL_DIR / f"lightgbm_h{h}.txt", x_live[sel])
         out.loc[sel, "pred_xgboost"] = xgb_predict(config.MODEL_DIR / f"xgboost_h{h}.json", x_live[sel], feature_cols)
+
+    # ── Apply diurnal bias calibration (maps 24h mean to overpass window) ────
+    corr_path = config.MODEL_DIR / "diurnal_correction.parquet"
+    if corr_path.exists():
+        corr = pd.read_parquet(corr_path)
+        out["month"] = pd.to_datetime(out["target_date"]).dt.month
+        out = out.merge(corr[["district_id", "month", "alpha", "beta"]],
+                        on=["district_id", "month"], how="left")
+        out["alpha"] = out["alpha"].fillna(0.0)
+        out["beta"]  = out["beta"].fillna(1.0)
+        out["pred_lightgbm_calibrated"] = (out["alpha"] + out["beta"] * out["pred_lightgbm"]).clip(lower=0)
+        out["pred_xgboost_calibrated"]  = (out["alpha"] + out["beta"] * out["pred_xgboost"]).clip(lower=0)
+        calibration_active = True
+    else:
+        out["pred_lightgbm_calibrated"] = out["pred_lightgbm"]
+        out["pred_xgboost_calibrated"]  = out["pred_xgboost"]
+        calibration_active = False
+
     out["best_model"] = out["horizon"].astype(str).map(best)
-    out["pred_final"] = np.where(out["best_model"] == "LightGBM", out["pred_lightgbm"], out["pred_xgboost"])
-    out = post.add_aqi_columns(out, ["pred_final"])
-    out = out.rename(columns={"pred_final_aqi": "aqi_final", "pred_final_category": "category_final"})
+    out["pred_raw"]   = np.where(out["best_model"] == "LightGBM", out["pred_lightgbm"], out["pred_xgboost"])
+    out["pred_final"] = np.where(out["best_model"] == "LightGBM", out["pred_lightgbm_calibrated"], out["pred_xgboost_calibrated"])
+
+    out = post.add_aqi_columns(out, ["pred_final", "pred_raw"])
+    out = out.rename(columns={
+        "pred_final_aqi": "aqi_final",
+        "pred_final_category": "category_final",
+        "pred_raw_aqi": "aqi_raw_24h",
+        "pred_raw_category": "category_raw_24h",
+    })
     agree = (out["pred_lightgbm"] - out["pred_xgboost"]).abs()
 
-    print(f"\nIssue date {issue.date()} (Karachi time) - forecast for {issue.date()}, {(issue + pd.Timedelta(days=1)).date()}\n")
-    print(f"{'district':<17}{'horizon':<9}{'target date':<13}{'PM2.5 (ug/m3)':<15}{'AQI':<6}{'category':<32}{'LGB vs XGB diff'}")
+    cal_tag = " (Diurnal-Calibrated to Real-World Overpass Window)" if calibration_active else " (Raw 24h Mean)"
+    print(f"\nIssue date {issue.date()} (Karachi time) - forecast for {issue.date()}, {(issue + pd.Timedelta(days=1)).date()}{cal_tag}\n")
+    print(f"{'district':<17}{'horizon':<9}{'target date':<13}{'PM2.5 (ug/m3)':<15}{'AQI':<6}{'category':<30}{'Raw 24h':<10}{'LGB vs XGB diff'}")
     for _, r in out.sort_values(["district", "horizon"]).iterrows():
         print(f"{r['district']:<17}T+{int(r['horizon'])}      {r['target_date'].date()!s:<13}"
-              f"{r['pred_final']:<15.1f}{int(r['aqi_final']):<6}{r['category_final']:<32}"
+              f"{r['pred_final']:<15.1f}{int(r['aqi_final']):<6}{r['category_final']:<30}"
+              f"{r['pred_raw']:<10.1f}"
               f"{abs(r['pred_lightgbm'] - r['pred_xgboost']):.1f} ug/m3")
 
     print(f"\nLightGBM vs XGBoost agreement across all {len(out)} rows: mean |diff| = {agree.mean():.2f} ug/m3, max = {agree.max():.2f} ug/m3")
     print(f"(each horizon's number above is whichever model won that horizon out-of-fold: {best})")
+    if calibration_active:
+        print("✔ Diurnal calibration applied from outputs/models/diurnal_correction.parquet")
     print(f"\ncams_* features empty for this issue date: {merged['cams_aod550'].isna().all()} "
           f"(Earth Engine has not ingested a recent-enough CAMS run - see phase3_4 decisions memory; "
           f"the trees route this as a missing feature, not an error)")
 
     out_path = config.FORECAST_DIR / f"prediction_{issue:%Y-%m-%d}.csv"
-    out.to_csv(out_path, index=False, float_format="%.4g")
+    # Drop intermediate join columns before saving
+    save_cols = [c for c in out.columns if c not in ["alpha", "beta", "month"]]
+    out[save_cols].to_csv(out_path, index=False, float_format="%.4g")
     print(f"\nSaved {out_path}")
 
 

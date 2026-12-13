@@ -23,6 +23,7 @@ function ensureReady() {
 module.exports = async (req, res) => {
   try {
     await ensureReady();
+    await seedIfNeeded(); // cheap no-op unless seedData.json's issue date changed; stops warm containers serving stale dates
   } catch (err) {
     console.error("Failed to initialize server:", err);
     res.statusCode = 500;

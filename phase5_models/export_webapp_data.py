@@ -12,6 +12,7 @@ Writes:
 Run:  python phase5_models/export_webapp_data.py [--issue YYYY-MM-DD]   (default: today, Karachi time)
 """
 import argparse
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -21,7 +22,10 @@ sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE)); sys.path.in
 import pandas as pd
 
 import config
-from step5_gfs_forecast import local_today
+
+
+def local_today():
+    return pd.Timestamp((dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=config.LOCAL_UTC_OFFSET_H)).date())
 
 DISTRICT_ORDER = ["Karachi Central", "Karachi East", "Karachi South", "Karachi West", "Korangi", "Malir"]
 HORIZON_LABEL = {0: "Today", 1: "Tomorrow", 2: "Day After"}
@@ -40,12 +44,17 @@ def main():
     pred = pd.read_csv(pred_path, parse_dates=["issue_date", "target_date"])
     report = json.loads(config.PHASE5_REPORT.read_text(encoding="utf-8"))
 
-    data = {"issue_date": str(pred["issue_date"].iloc[0].date()), "districts": {}}
+    data = {
+        "issue_date": str(pred["issue_date"].iloc[0].date()),
+        "diurnal_calibration": "active (12:00-15:00 PKT overpass window)",
+        "districts": {}
+    }
     for name in DISTRICT_ORDER:
         rows = pred[pred["district"] == name].sort_values("horizon")
         data["districts"][name] = [
             {"horizon": int(r.horizon), "label": HORIZON_LABEL[int(r.horizon)], "date": str(r.target_date.date()),
-             "pm25": round(float(r.pred_final), 1), "aqi": int(r.aqi_final), "category": r.category_final, "model": r.best_model}
+             "pm25": round(float(r.pred_final), 1), "aqi": int(r.aqi_final), "category": r.category_final, "model": r.best_model,
+             "pm25_raw_24h": round(float(getattr(r, "pred_raw", r.pred_final)), 1)}
             for r in rows.itertuples()
         ]
     m = report["metrics"]
