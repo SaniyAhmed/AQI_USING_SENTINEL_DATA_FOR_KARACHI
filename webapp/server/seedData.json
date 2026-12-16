@@ -1,137 +1,137 @@
 {
- "issue_date": "2026-12-14",
+ "issue_date": "2026-12-16",
  "diurnal_calibration": "active (12:00-15:00 PKT overpass window)",
  "districts": {
   "Karachi Central": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-14",
-    "pm25": 70.8,
-    "aqi": 162,
-    "category": "Unhealthy",
+    "date": "2026-12-16",
+    "pm25": 34.0,
+    "aqi": 97,
+    "category": "Moderate",
     "model": "XGBoost",
-    "pm25_raw_24h": 85.6
+    "pm25_raw_24h": 42.1
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-15",
-    "pm25": 43.5,
-    "aqi": 121,
+    "date": "2026-12-17",
+    "pm25": 46.8,
+    "aqi": 129,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 52.4
+    "pm25_raw_24h": 66.3
    }
   ],
   "Karachi East": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-14",
-    "pm25": 59.4,
-    "aqi": 154,
-    "category": "Unhealthy",
+    "date": "2026-12-16",
+    "pm25": 44.2,
+    "aqi": 122,
+    "category": "Unhealthy for Sensitive Groups",
     "model": "XGBoost",
-    "pm25_raw_24h": 80.2
+    "pm25_raw_24h": 43.1
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-15",
-    "pm25": 48.6,
-    "aqi": 133,
+    "date": "2026-12-17",
+    "pm25": 49.6,
+    "aqi": 136,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 53.1
+    "pm25_raw_24h": 66.7
    }
   ],
   "Karachi South": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-14",
-    "pm25": 65.8,
-    "aqi": 158,
-    "category": "Unhealthy",
+    "date": "2026-12-16",
+    "pm25": 38.7,
+    "aqi": 109,
+    "category": "Unhealthy for Sensitive Groups",
     "model": "XGBoost",
-    "pm25_raw_24h": 83.7
+    "pm25_raw_24h": 41.9
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-15",
-    "pm25": 48.4,
-    "aqi": 133,
+    "date": "2026-12-17",
+    "pm25": 49.6,
+    "aqi": 135,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 52.7
+    "pm25_raw_24h": 72.4
    }
   ],
   "Karachi West": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-14",
-    "pm25": 69.4,
-    "aqi": 161,
-    "category": "Unhealthy",
+    "date": "2026-12-16",
+    "pm25": 27.8,
+    "aqi": 86,
+    "category": "Moderate",
     "model": "XGBoost",
-    "pm25_raw_24h": 77.3
+    "pm25_raw_24h": 49.6
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-15",
-    "pm25": 34.3,
-    "aqi": 98,
-    "category": "Moderate",
+    "date": "2026-12-17",
+    "pm25": 62.6,
+    "aqi": 156,
+    "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 54.9
+    "pm25_raw_24h": 72.7
    }
   ],
   "Korangi": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-14",
-    "pm25": 66.9,
-    "aqi": 159,
-    "category": "Unhealthy",
+    "date": "2026-12-16",
+    "pm25": 32.7,
+    "aqi": 95,
+    "category": "Moderate",
     "model": "XGBoost",
-    "pm25_raw_24h": 81.2
+    "pm25_raw_24h": 43.0
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-15",
-    "pm25": 33.3,
-    "aqi": 96,
-    "category": "Moderate",
+    "date": "2026-12-17",
+    "pm25": 64.1,
+    "aqi": 157,
+    "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 49.9
+    "pm25_raw_24h": 66.7
    }
   ],
   "Malir": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-14",
-    "pm25": 50.4,
-    "aqi": 137,
+    "date": "2026-12-16",
+    "pm25": 51.4,
+    "aqi": 140,
     "category": "Unhealthy for Sensitive Groups",
     "model": "XGBoost",
-    "pm25_raw_24h": 76.0
+    "pm25_raw_24h": 52.9
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-15",
-    "pm25": 48.2,
-    "aqi": 132,
-    "category": "Unhealthy for Sensitive Groups",
+    "date": "2026-12-17",
+    "pm25": 61.1,
+    "aqi": 155,
+    "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 51.9
+    "pm25_raw_24h": 71.9
    }
   ]
  },
