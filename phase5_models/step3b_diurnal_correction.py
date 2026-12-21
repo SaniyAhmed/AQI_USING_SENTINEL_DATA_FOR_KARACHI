@@ -5,10 +5,6 @@ Fits a per-district, per-month linear bias correction that maps the model's
 24-hour-mean predictions to overpass-window (12:00-15:00 PKT) scale:
 
     pred_corrected = alpha[district, month] + beta[district, month] * pred_lightgbm
-                     + w_blh * blh_mean + w_ws * ws_mean + w_t2m_max * t2m_max      (target-day weather)
-
-The coefficients come from a Ridge regression (alpha=10) per district x month that conditions the
-correction on the day's boundary-layer height, wind speed and maximum temperature.
 
 Uses the OOF (out-of-fold) predictions from step2 — these are unbiased
 (each row was scored by a model that never saw it during training), so
@@ -17,7 +13,7 @@ the fitted correction is honest and not overfitted.
 Outputs
 -------
     outputs/models/diurnal_correction.parquet
-        columns: district_id, district, month, alpha, beta, w_blh, w_ws, w_t2m_max, n_samples
+        columns: district_id, district, month, alpha, beta, n_samples
         (one row per district x month combination)
 
     outputs/models/diurnal_correction_summary.csv
@@ -35,7 +31,7 @@ sys.path.insert(0, str(HERE.parent / "phase4_ground"))
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import LinearRegression
 
 import config
 
@@ -51,8 +47,6 @@ OUT_CSV      = config.MODEL_DIR / "diurnal_correction_summary.csv"
 OVERPASS_H_START = 12   # 12:00 PKT inclusive
 OVERPASS_H_END   = 15   # 15:00 PKT exclusive  → hours [12, 13, 14]
 MIN_SAMPLES      = 10   # minimum paired samples to fit a regression; use mean shift below
-RIDGE_ALPHA      = 10.0
-WEATHER_COLS     = ["blh_mean", "ws_mean", "t2m_max"]   # target-day ERA5 weather (GFS in live use)
 
 
 def load_overpass_ground():
@@ -134,8 +128,6 @@ def main():
     # ── Join and fit correction ────────────────────────────────────────────
     print("\n[3/3] Fitting per-district × per-month correction …")
     joined = oof.merge(overpass, on=["target_date", "district_id"], how="inner")
-    met = pd.read_csv(config.MET_DIR / "era5_daily.csv", parse_dates=["date"])[["date", "district_id"] + WEATHER_COLS]
-    joined = joined.merge(met.rename(columns={"date": "target_date"}), on=["target_date", "district_id"], how="inner")
     joined["month"] = joined["target_date"].dt.month
 
     print(f"\n  Joined pairs: {len(joined)} rows across "
@@ -146,17 +138,14 @@ def main():
         district_name = grp["district"].iloc[0] if "district" in grp.columns else str(did)
         pred = grp["pred_lightgbm"].values
         truth = grp["overpass_pm25_mean"].values
-        X = grp[["pred_lightgbm"] + WEATHER_COLS].values
-        mask = np.isfinite(X).all(axis=1) & np.isfinite(truth)
+        mask = np.isfinite(pred) & np.isfinite(truth)
         n = int(mask.sum())
-        w = [0.0, 0.0, 0.0]
 
         if n >= MIN_SAMPLES:
-            model = Ridge(alpha=RIDGE_ALPHA).fit(X[mask], truth[mask])
-            alpha = float(model.intercept_)
-            beta  = float(model.coef_[0])
-            w     = [float(c) for c in model.coef_[1:]]
-            method = "ridge_weather"
+            lr = LinearRegression().fit(pred[mask].reshape(-1, 1), truth[mask])
+            alpha = float(lr.intercept_)
+            beta  = float(lr.coef_[0])
+            method = "linear_regression"
         else:
             # Fallback: simple additive shift (mean difference)
             alpha  = float(np.nanmean(truth[mask] - pred[mask])) if n > 0 else 0.0
@@ -169,9 +158,6 @@ def main():
             "month":       month,
             "alpha":       round(alpha, 4),
             "beta":        round(beta, 4),
-            "w_blh":       round(w[0], 6),
-            "w_ws":        round(w[1], 6),
-            "w_t2m_max":   round(w[2], 6),
             "n_samples":   n,
             "method":      method,
         })
@@ -199,7 +185,7 @@ def main():
 
     print("\n" + "=" * 70)
     print("  Done. Apply correction at inference / benchmark time.")
-    print("  pred_corrected = alpha + beta * pred_lightgbm + w_blh*blh_mean + w_ws*ws_mean + w_t2m_max*t2m_max   (clipped >= 0)")
+    print("  pred_corrected = alpha + beta * pred_lightgbm   (clipped >= 0)")
     print("=" * 70)
 
 

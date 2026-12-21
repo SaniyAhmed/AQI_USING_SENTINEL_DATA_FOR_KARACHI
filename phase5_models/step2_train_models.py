@@ -135,11 +135,8 @@ def run_horizon(t, h):
     lgb_rounds, xgb_rounds = [], []
 
     for f in sorted(sub["cv_fold"].unique()):
-        # Keep single-sensor days in validation so metrics remain honest,
-        # but train trees only on multi-sensor days:
-        outer_train = (sub["cv_fold"] != f).to_numpy()
-        val_mask = ~outer_train
-        train_mask = outer_train & (sub[config.WEIGHT_COL] >= 2).to_numpy()
+        train_mask = (sub["cv_fold"] != f).to_numpy()
+        val_mask = ~train_mask
         train_idx = np.where(train_mask)[0]
         inner_train_pos, inner_val_pos = temporal_inner_split(dates_all[train_idx])
         it_idx, iv_idx = train_idx[inner_train_pos], train_idx[inner_val_pos]
@@ -162,10 +159,9 @@ def run_horizon(t, h):
     final_lgb_rounds = int(np.median(lgb_rounds))
     final_xgb_rounds = int(np.median(xgb_rounds))
     config.MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    multi = w_all >= 2   # deployed models also train on multi-sensor days only
-    fit_lightgbm(x_all[multi], y_all[multi], w_all[multi], feature_cols, n_estimators=final_lgb_rounds,
+    fit_lightgbm(x_all, y_all, w_all, feature_cols, n_estimators=final_lgb_rounds,
                  model_out=config.MODEL_DIR / f"lightgbm_h{h}.txt")
-    final_xgb, _ = fit_xgboost(x_all[multi], y_all[multi], w_all[multi], feature_cols, n_estimators=final_xgb_rounds)
+    final_xgb, _ = fit_xgboost(x_all, y_all, w_all, feature_cols, n_estimators=final_xgb_rounds)
     atomic_write(config.MODEL_DIR / f"xgboost_h{h}.json", lambda p: final_xgb.save_model(str(p)))
     print(f"  horizon T+{h} final models (all {len(sub)} target rows): LightGBM {final_lgb_rounds} rounds, "
           f"XGBoost {final_xgb_rounds} rounds (median of the 5 folds' early-stopped counts: "

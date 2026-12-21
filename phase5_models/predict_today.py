@@ -71,17 +71,14 @@ def xgb_predict(model_path, x, feature_cols):
 def extended_ground_features(issue_date):
     """Ground-history features (g_pm25_lag1.. g_pm25_city_lag1) for ONE issue date not yet in the
     ground tables, by extending the continuous daily index one day further before differencing."""
-    # Ground tables may already hold a partial issue day (the OpenAQ pull runs up to "now"); features only
-    # use days <= issue-1, so drop the issue day and later instead of aborting.
-    d = pd.read_csv(ds4.GROUND / "district_daily.csv", parse_dates=["date"])
-    d = d[d["date"] < issue_date]
-    wide, days, ids = ds4.district_ground(d)
+    wide, days, ids = ds4.district_ground()
+    if issue_date <= days.max():
+        raise SystemExit(f"issue date {issue_date.date()} already has ground data - this is for a live/future issue date only")
     if issue_date > days.max() + pd.Timedelta(days=1):
         raise SystemExit(f"ground data ends {days.max().date()}, too far behind {issue_date.date()} for a 1-day extension")
     ext_days = pd.date_range(days[0], issue_date)
     wide_ext = {k: v.reindex(ext_days) for k, v in wide.items()}
     sd = pd.read_csv(ds4.GROUND / "station_daily.csv", parse_dates=["date"])
-    sd = sd[sd["date"] < issue_date]
     hist = ds4.ground_history_features(wide_ext, ext_days, ids, sd)
     return hist.xs(issue_date, level="date").reset_index()
 
@@ -123,16 +120,12 @@ def main():
     if corr_path.exists():
         corr = pd.read_parquet(corr_path)
         out["month"] = pd.to_datetime(out["target_date"]).dt.month
-        wx = ["blh_mean", "ws_mean", "t2m_max"]                 # target-day weather for the weather-conditioned ridge terms
-        out = pd.concat([out, merged[wx].reset_index(drop=True)], axis=1)
-        out = out.merge(corr[["district_id", "month", "alpha", "beta", "w_blh", "w_ws", "w_t2m_max"]],
+        out = out.merge(corr[["district_id", "month", "alpha", "beta"]],
                         on=["district_id", "month"], how="left")
         out["alpha"] = out["alpha"].fillna(0.0)
         out["beta"]  = out["beta"].fillna(1.0)
-        weather = (out["w_blh"].fillna(0.0) * out["blh_mean"].fillna(0.0) + out["w_ws"].fillna(0.0) * out["ws_mean"].fillna(0.0)
-                   + out["w_t2m_max"].fillna(0.0) * out["t2m_max"].fillna(0.0))
-        out["pred_lightgbm_calibrated"] = (out["alpha"] + out["beta"] * out["pred_lightgbm"] + weather).clip(lower=0)
-        out["pred_xgboost_calibrated"]  = (out["alpha"] + out["beta"] * out["pred_xgboost"] + weather).clip(lower=0)
+        out["pred_lightgbm_calibrated"] = (out["alpha"] + out["beta"] * out["pred_lightgbm"]).clip(lower=0)
+        out["pred_xgboost_calibrated"]  = (out["alpha"] + out["beta"] * out["pred_xgboost"]).clip(lower=0)
         calibration_active = True
     else:
         out["pred_lightgbm_calibrated"] = out["pred_lightgbm"]
@@ -171,7 +164,7 @@ def main():
 
     out_path = config.FORECAST_DIR / f"prediction_{issue:%Y-%m-%d}.csv"
     # Drop intermediate join columns before saving
-    save_cols = [c for c in out.columns if c not in ["alpha", "beta", "month", "w_blh", "w_ws", "w_t2m_max", "blh_mean", "ws_mean", "t2m_max"]]
+    save_cols = [c for c in out.columns if c not in ["alpha", "beta", "month"]]
     out[save_cols].to_csv(out_path, index=False, float_format="%.4g")
     print(f"\nSaved {out_path}")
 

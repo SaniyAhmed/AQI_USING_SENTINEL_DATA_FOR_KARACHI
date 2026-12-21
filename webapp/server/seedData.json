@@ -1,172 +1,172 @@
 {
- "issue_date": "2026-12-21",
+ "issue_date": "2026-10-02",
  "diurnal_calibration": "active (12:00-15:00 PKT overpass window)",
  "districts": {
   "Karachi Central": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-21",
-    "pm25": 51.2,
-    "aqi": 140,
-    "category": "Unhealthy for Sensitive Groups",
-    "model": "XGBoost",
-    "pm25_raw_24h": 66.8
+    "date": "2026-10-02",
+    "pm25": 31.6,
+    "aqi": 93,
+    "category": "Moderate",
+    "model": "LightGBM",
+    "pm25_raw_24h": 30.9
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-22",
-    "pm25": 56.3,
-    "aqi": 151,
-    "category": "Unhealthy",
+    "date": "2026-10-03",
+    "pm25": 30.7,
+    "aqi": 91,
+    "category": "Moderate",
     "model": "LightGBM",
-    "pm25_raw_24h": 68.5
+    "pm25_raw_24h": 26.9
    }
   ],
   "Karachi East": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-21",
-    "pm25": 51.7,
-    "aqi": 141,
-    "category": "Unhealthy for Sensitive Groups",
-    "model": "XGBoost",
-    "pm25_raw_24h": 72.3
+    "date": "2026-10-02",
+    "pm25": 27.5,
+    "aqi": 85,
+    "category": "Moderate",
+    "model": "LightGBM",
+    "pm25_raw_24h": 28.8
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-22",
-    "pm25": 55.0,
-    "aqi": 149,
-    "category": "Unhealthy for Sensitive Groups",
+    "date": "2026-10-03",
+    "pm25": 25.3,
+    "aqi": 81,
+    "category": "Moderate",
     "model": "LightGBM",
-    "pm25_raw_24h": 71.3
+    "pm25_raw_24h": 25.1
    }
   ],
   "Karachi South": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-21",
-    "pm25": 48.7,
-    "aqi": 134,
-    "category": "Unhealthy for Sensitive Groups",
-    "model": "XGBoost",
-    "pm25_raw_24h": 64.7
+    "date": "2026-10-02",
+    "pm25": 23.8,
+    "aqi": 78,
+    "category": "Moderate",
+    "model": "LightGBM",
+    "pm25_raw_24h": 23.3
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-22",
-    "pm25": 51.7,
-    "aqi": 141,
-    "category": "Unhealthy for Sensitive Groups",
+    "date": "2026-10-03",
+    "pm25": 21.2,
+    "aqi": 73,
+    "category": "Moderate",
     "model": "LightGBM",
-    "pm25_raw_24h": 71.6
+    "pm25_raw_24h": 19.7
    }
   ],
   "Karachi West": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-21",
-    "pm25": 54.0,
-    "aqi": 146,
-    "category": "Unhealthy for Sensitive Groups",
-    "model": "XGBoost",
-    "pm25_raw_24h": 64.7
+    "date": "2026-10-02",
+    "pm25": 31.2,
+    "aqi": 92,
+    "category": "Moderate",
+    "model": "LightGBM",
+    "pm25_raw_24h": 31.7
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-22",
-    "pm25": 68.8,
-    "aqi": 160,
-    "category": "Unhealthy",
+    "date": "2026-10-03",
+    "pm25": 29.9,
+    "aqi": 90,
+    "category": "Moderate",
     "model": "LightGBM",
-    "pm25_raw_24h": 70.1
+    "pm25_raw_24h": 29.6
    }
   ],
   "Korangi": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-21",
-    "pm25": 60.3,
-    "aqi": 154,
-    "category": "Unhealthy",
-    "model": "XGBoost",
-    "pm25_raw_24h": 68.9
+    "date": "2026-10-02",
+    "pm25": 30.9,
+    "aqi": 91,
+    "category": "Moderate",
+    "model": "LightGBM",
+    "pm25_raw_24h": 30.9
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-22",
-    "pm25": 77.9,
-    "aqi": 167,
-    "category": "Unhealthy",
+    "date": "2026-10-03",
+    "pm25": 28.3,
+    "aqi": 87,
+    "category": "Moderate",
     "model": "LightGBM",
-    "pm25_raw_24h": 75.0
+    "pm25_raw_24h": 28.3
    }
   ],
   "Malir": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-21",
-    "pm25": 66.8,
-    "aqi": 159,
-    "category": "Unhealthy",
-    "model": "XGBoost",
-    "pm25_raw_24h": 87.5
+    "date": "2026-10-02",
+    "pm25": 23.8,
+    "aqi": 78,
+    "category": "Moderate",
+    "model": "LightGBM",
+    "pm25_raw_24h": 23.8
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-22",
-    "pm25": 67.8,
-    "aqi": 160,
-    "category": "Unhealthy",
+    "date": "2026-10-03",
+    "pm25": 21.7,
+    "aqi": 74,
+    "category": "Moderate",
     "model": "LightGBM",
-    "pm25_raw_24h": 71.9
+    "pm25_raw_24h": 21.7
    }
   ]
  },
  "model_stats": {
   "overall|pred_lightgbm": {
-   "rmse": 15.77,
-   "mae": 9.52,
-   "r2": 0.75,
-   "aqi_mae": 13.24,
-   "aqi_category_accuracy": 0.82,
-   "aqi_category_f1_macro": 0.4,
-   "n": 7371
+   "rmse": 13.96,
+   "mae": 8.71,
+   "r2": 0.81,
+   "aqi_mae": 11.61,
+   "aqi_category_accuracy": 0.83,
+   "aqi_category_f1_macro": 0.41,
+   "n": 7401
   },
   "overall|pred_xgboost": {
-   "rmse": 15.85,
-   "mae": 9.61,
-   "r2": 0.75,
-   "aqi_mae": 13.36,
+   "rmse": 14.02,
+   "mae": 8.75,
+   "r2": 0.8,
+   "aqi_mae": 11.65,
    "aqi_category_accuracy": 0.82,
-   "aqi_category_f1_macro": 0.4,
-   "n": 7371
+   "aqi_category_f1_macro": 0.41,
+   "n": 7401
   },
   "overall|pred_persistence": {
-   "rmse": 19.04,
-   "mae": 10.72,
-   "r2": 0.63,
-   "aqi_mae": 14.95,
-   "aqi_category_accuracy": 0.78,
-   "aqi_category_f1_macro": 0.43,
-   "n": 6841
+   "rmse": 19.69,
+   "mae": 11.82,
+   "r2": 0.61,
+   "aqi_mae": 15.62,
+   "aqi_category_accuracy": 0.75,
+   "aqi_category_f1_macro": 0.38,
+   "n": 6888
   }
  },
  "best_model_per_horizon": {
-  "0": "XGBoost",
+  "0": "LightGBM",
   "1": "LightGBM",
-  "2": "LightGBM"
+  "2": "XGBoost"
  }
 }

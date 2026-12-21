@@ -60,42 +60,7 @@ def hour_qc(df, parameter):
     return df, removed
 
 
-def load_rh():
-    """ERA5 relative humidity (%) per local day and district, from era5_daily.csv (daily mean - the hourly
-    field is not stored). Days ERA5 does not cover yet (it lags real time) fall back to that district's
-    day-of-year climatology so recent days are corrected the same way as history."""
-    e = pd.read_csv(config.MET_DIR / "era5_daily.csv", parse_dates=["date"])[["date", "district_id", "rh_mean"]]
-    clim = e.assign(doy=e["date"].dt.dayofyear).groupby(["district_id", "doy"])["rh_mean"].mean()
-    hpath = config.MET_DIR / "era5_hourly_rh.csv"      # hourly RH (phase3_features/step2b_era5_hourly_rh.py), preferred
-    hourly = (pd.read_csv(hpath, parse_dates=["hour_utc"]).set_index(["district_id", "hour_utc"])["rh"]
-              if hpath.exists() else None)
-    return e.set_index(["district_id", "date"])["rh_mean"], clim, hourly
-
-
-def rh_correct(value, date, district_id, is_reference_grade, rh_table, hour_utc=None):
-    """Hygroscopic-growth correction for low-cost optical sensors (not for reference-grade monitors):
-    divide by clip(1 + 0.25 * RH / (100 - RH), 1, 2.5) when RH > 60 %. `value`/`date` are aligned Series."""
-    if is_reference_grade:
-        return value
-    rh_day, clim, rh_hour = rh_table
-    rh = pd.Series(np.nan, index=value.index)
-    if hour_utc is not None and rh_hour is not None:          # hourly RH at the reading's own hour (ERA5 hours are on the hour)
-        hidx = pd.MultiIndex.from_arrays([[district_id] * len(hour_utc), hour_utc.dt.floor("h")])
-        rh = pd.Series(rh_hour.reindex(hidx).to_numpy(), index=value.index)
-    miss = rh.isna()
-    if miss.any():                                            # otherwise the local-day mean RH
-        didx = pd.MultiIndex.from_arrays([[district_id] * int(miss.sum()), date[miss]])
-        rh[miss] = rh_day.reindex(didx).to_numpy()
-    miss = rh.isna()
-    if miss.any():
-        doy = pd.MultiIndex.from_arrays([[district_id] * int(miss.sum()), date[miss].dt.dayofyear.clip(upper=365)])
-        rh[miss] = clim.reindex(doy).to_numpy()
-    rh_factor = 1.0 + 0.25 * (rh / (100.0 - rh + 1e-3))
-    return pd.Series(np.where((rh > 60), value / rh_factor.clip(1.0, 2.5), value), index=value.index)
-
-
 def main():
-    rh_table = load_rh()
     sensors = pd.read_csv(GROUND_DIR / "sensors.csv")
     stations = pd.read_csv(GROUND_DIR / "stations.csv")
     meta = sensors.merge(stations[["location_id", "name", "provider", "district_id", "district", "is_reference_grade"]], on="location_id")
@@ -113,8 +78,6 @@ def main():
             report["hour_qc"][str(r.sensor_id)] = removed
             h = h[h["valid"]]
             h["date"] = (h["hour_utc"] + pd.Timedelta(hours=config.LOCAL_UTC_OFFSET_H)).dt.normalize()
-            if r.parameter == "pm25":
-                h["value"] = rh_correct(h["value"].astype(float), h["date"], int(r.district_id), bool(r.is_reference_grade), rh_table, h["hour_utc"])
             g = h.groupby("date")["value"].agg(["mean", "count"]).reset_index()
             source = "hourly"
         elif dpath.exists():
@@ -123,8 +86,6 @@ def main():
             ok = dd["value"].notna() & (dd["value"] >= 0) & (dd["value"] <= LIMIT[r.parameter]) & ~dd["has_flags"].fillna(False).astype(bool)
             report["hour_qc"][str(r.sensor_id)] = {"daily_only": True, "days_total": int(len(dd)), "days_rejected": int((~ok).sum())}
             g = dd[ok][["date", "value", "observed_count"]].rename(columns={"value": "mean", "observed_count": "count"})
-            if r.parameter == "pm25":
-                g["mean"] = rh_correct(g["mean"].astype(float), g["date"], int(r.district_id), bool(r.is_reference_grade), rh_table)
             source = "daily_endpoint"
         else:
             continue
@@ -144,8 +105,6 @@ def main():
         med = d.groupby("date")["value"].median()
         cnt = d.groupby("date")["sensor_id"].nunique()
         for sid, s in d.groupby("sensor_id"):
-            if s["is_reference_grade"].iloc[0]:     # reference monitors are the trusted yardstick - never excluded as unrepresentative
-                continue
             others = d[(d["date"].isin(s["date"])) & (d["sensor_id"] != sid)].groupby("date")["value"].median()
             j = s.set_index("date")["value"].reindex(others.index).dropna()
             shared = len(j)

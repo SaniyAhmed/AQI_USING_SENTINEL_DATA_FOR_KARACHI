@@ -116,11 +116,6 @@ def derive_met(met):
     m["wind_dir_sin"] = -m["u10_mean"] / speed.where(speed > 1e-6)          # meteorological "from" direction
     m["wind_dir_cos"] = -m["v10_mean"] / speed.where(speed > 1e-6)
     m["wind_steadiness"] = speed / m["ws_mean"].where(m["ws_mean"] > 1e-6)   # 1 = constant direction all day
-    wind_dir_rad = np.arctan2(m["u10_mean"], m["v10_mean"])                  # angle in radians, compass components
-    m["wind_sin"] = np.sin(wind_dir_rad)
-    m["wind_cos"] = np.cos(wind_dir_rad)
-    # plume transport interaction: wind blowing from the south/south-east across Korangi
-    m["korangi_plume_risk"] = np.maximum(0, m["v10_mean"]) * m["ws_mean"] / (m["blh_mean"] + 50)
     if "t850_mean" in m:
         m["inversion"] = m["t2m_mean"] - m["t850_mean"]                     # T(2 m) - T(850 hPa): small = stable
         m["inversion_night"] = m["t2m_min"] - m["t850_mean"]
