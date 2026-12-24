@@ -1,137 +1,137 @@
 {
- "issue_date": "2026-12-23",
+ "issue_date": "2026-12-24",
  "diurnal_calibration": "active (12:00-15:00 PKT overpass window)",
  "districts": {
   "Karachi Central": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-23",
-    "pm25": 47.6,
-    "aqi": 131,
+    "date": "2026-12-24",
+    "pm25": 47.1,
+    "aqi": 130,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 87.1
+    "pm25_raw_24h": 86.1
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-24",
-    "pm25": 42.3,
-    "aqi": 118,
+    "date": "2026-12-25",
+    "pm25": 43.1,
+    "aqi": 120,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 75.4
+    "pm25_raw_24h": 77.2
    }
   ],
   "Karachi East": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-23",
-    "pm25": 50.0,
-    "aqi": 137,
+    "date": "2026-12-24",
+    "pm25": 46.2,
+    "aqi": 127,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 84.9
+    "pm25_raw_24h": 72.5
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "pm25": 45.2,
     "aqi": 125,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 69.3
+    "pm25_raw_24h": 69.2
    }
   ],
   "Karachi South": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-23",
-    "pm25": 52.3,
-    "aqi": 142,
+    "date": "2026-12-24",
+    "pm25": 49.8,
+    "aqi": 136,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 83.9
+    "pm25_raw_24h": 79.9
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-24",
-    "pm25": 44.5,
-    "aqi": 123,
+    "date": "2026-12-25",
+    "pm25": 45.5,
+    "aqi": 126,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 71.8
+    "pm25_raw_24h": 73.3
    }
   ],
   "Karachi West": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-23",
-    "pm25": 61.1,
-    "aqi": 155,
+    "date": "2026-12-24",
+    "pm25": 55.8,
+    "aqi": 151,
     "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 105.2
+    "pm25_raw_24h": 96.4
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-24",
-    "pm25": 48.0,
+    "date": "2026-12-25",
+    "pm25": 48.1,
     "aqi": 132,
     "category": "Unhealthy for Sensitive Groups",
     "model": "LightGBM",
-    "pm25_raw_24h": 83.4
+    "pm25_raw_24h": 83.5
    }
   ],
   "Korangi": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-23",
-    "pm25": 64.7,
-    "aqi": 157,
+    "date": "2026-12-24",
+    "pm25": 62.3,
+    "aqi": 156,
     "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 86.5
+    "pm25_raw_24h": 75.9
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-24",
-    "pm25": 60.9,
+    "date": "2026-12-25",
+    "pm25": 61.2,
     "aqi": 155,
     "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 69.6
+    "pm25_raw_24h": 70.8
    }
   ],
   "Malir": [
    {
     "horizon": 0,
     "label": "Today",
-    "date": "2026-12-23",
-    "pm25": 57.7,
+    "date": "2026-12-24",
+    "pm25": 56.7,
     "aqi": 152,
     "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 88.7
+    "pm25_raw_24h": 69.8
    },
    {
     "horizon": 1,
     "label": "Tomorrow",
-    "date": "2026-12-24",
-    "pm25": 56.8,
+    "date": "2026-12-25",
+    "pm25": 57.2,
     "aqi": 152,
     "category": "Unhealthy",
     "model": "LightGBM",
-    "pm25_raw_24h": 70.7
+    "pm25_raw_24h": 78.5
    }
   ]
  },
